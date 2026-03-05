@@ -148,7 +148,7 @@ export default function PoemPage() {
         >
           <Flourish className="mb-4" />
           <p className="text-xs text-muted-foreground/40 font-serif italic tracking-wide">
-            written with ink & feeling
+            written with ink & emotion | © 2026
           </p>
         </motion.footer>
       </div>

@@ -21,15 +21,19 @@ export default function WritingPage() {
 
   const currentIndex = writings?.findIndex((w) => w.id === id) ?? -1;
   const prevWriting = currentIndex > 0 ? writings?.[currentIndex - 1] : null;
-  const nextWriting = currentIndex >= 0 && currentIndex < (writings?.length ?? 0) - 1
-    ? writings?.[currentIndex + 1]
-    : null;
+  const nextWriting =
+    currentIndex >= 0 && currentIndex < (writings?.length ?? 0) - 1
+      ? writings?.[currentIndex + 1]
+      : null;
 
   return (
     <div className="min-h-screen bg-background">
       <div className="fixed top-4 left-4 z-50">
         <Link href="/" data-testid="link-back-home">
-          <span className="font-handwriting text-lg text-muted-foreground/50 cursor-pointer hover-elevate rounded-sm px-2 py-1" data-testid="text-corner-title">
+          <span
+            className="font-handwriting text-lg text-muted-foreground/50 cursor-pointer hover-elevate rounded-sm px-2 py-1"
+            data-testid="text-corner-title"
+          >
             pockets of poetry
           </span>
         </Link>
@@ -46,7 +50,11 @@ export default function WritingPage() {
               <div className="h-px bg-foreground/5 my-6" />
               <div className="space-y-3">
                 {[...Array(8)].map((_, i) => (
-                  <div key={i} className="h-4 bg-foreground/5 rounded" style={{ width: `${60 + Math.random() * 30}%` }} />
+                  <div
+                    key={i}
+                    className="h-4 bg-foreground/5 rounded"
+                    style={{ width: `${60 + Math.random() * 30}%` }}
+                  />
                 ))}
               </div>
             </div>
@@ -66,17 +74,26 @@ export default function WritingPage() {
               </h1>
               <div className="flex items-center justify-center gap-3 flex-wrap">
                 {writing.dateWritten && (
-                  <span className="text-xs text-muted-foreground/40 font-serif italic tracking-wide" data-testid="text-writing-date">
+                  <span
+                    className="text-xs text-muted-foreground/40 font-serif italic tracking-wide"
+                    data-testid="text-writing-date"
+                  >
                     {writing.dateWritten}
                   </span>
                 )}
-                <span className="text-[10px] text-muted-foreground/30 font-serif tracking-[0.3em] uppercase" data-testid="text-writing-type">
+                <span
+                  className="text-[10px] text-muted-foreground/30 font-serif tracking-[0.3em] uppercase"
+                  data-testid="text-writing-type"
+                >
                   {writing.type}
                 </span>
               </div>
 
               {writing.epigraph && (
-                <p className="font-serif text-sm italic text-muted-foreground/50 mt-4 max-w-sm mx-auto" data-testid="text-writing-epigraph">
+                <p
+                  className="font-serif text-sm italic text-muted-foreground/50 mt-4 max-w-sm mx-auto"
+                  data-testid="text-writing-epigraph"
+                >
                   "{writing.epigraph}"
                 </p>
               )}
@@ -86,12 +103,26 @@ export default function WritingPage() {
 
             <BookReader content={writing.content} title={writing.title} />
 
-            <nav className="mt-10 flex items-center justify-between gap-4" data-testid="nav-writing-navigation">
+            <nav
+              className="mt-10 flex items-center justify-between gap-4"
+              data-testid="nav-writing-navigation"
+            >
               {prevWriting ? (
-                <Link href={`/writing/${prevWriting.id}`} data-testid="link-prev-writing">
+                <Link
+                  href={`/writing/${prevWriting.id}`}
+                  data-testid="link-prev-writing"
+                >
                   <span className="flex flex-col items-start gap-0.5 cursor-pointer hover-elevate rounded-sm px-3 py-2">
-                    <span className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide" data-testid="text-prev-writing-label">previous</span>
-                    <span className="font-handwriting text-sm text-muted-foreground/60" data-testid="text-prev-writing-title">
+                    <span
+                      className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide"
+                      data-testid="text-prev-writing-label"
+                    >
+                      previous
+                    </span>
+                    <span
+                      className="font-handwriting text-sm text-muted-foreground/60"
+                      data-testid="text-prev-writing-title"
+                    >
                       {prevWriting.title}
                     </span>
                   </span>
@@ -101,10 +132,21 @@ export default function WritingPage() {
               )}
 
               {nextWriting ? (
-                <Link href={`/writing/${nextWriting.id}`} data-testid="link-next-writing">
+                <Link
+                  href={`/writing/${nextWriting.id}`}
+                  data-testid="link-next-writing"
+                >
                   <span className="flex flex-col items-end gap-0.5 cursor-pointer hover-elevate rounded-sm px-3 py-2">
-                    <span className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide" data-testid="text-next-writing-label">next</span>
-                    <span className="font-handwriting text-sm text-muted-foreground/60" data-testid="text-next-writing-title">
+                    <span
+                      className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide"
+                      data-testid="text-next-writing-label"
+                    >
+                      next
+                    </span>
+                    <span
+                      className="font-handwriting text-sm text-muted-foreground/60"
+                      data-testid="text-next-writing-title"
+                    >
                       {nextWriting.title}
                     </span>
                   </span>
@@ -116,7 +158,10 @@ export default function WritingPage() {
           </motion.div>
         ) : (
           <PaperPage className="p-10 md:p-16">
-            <p className="text-center font-serif italic text-muted-foreground/60" data-testid="text-writing-not-found">
+            <p
+              className="text-center font-serif italic text-muted-foreground/60"
+              data-testid="text-writing-not-found"
+            >
               This piece seems to have wandered off...
             </p>
           </PaperPage>
