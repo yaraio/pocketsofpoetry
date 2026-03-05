@@ -37,7 +37,7 @@ export default function Home() {
             className="font-handwriting text-5xl md:text-6xl tracking-wide text-foreground mb-4"
             data-testid="text-site-title"
           >
-            my poems
+            pockets of poetry
           </h1>
           <p className="font-serif text-muted-foreground text-sm italic tracking-wide">
             a collection of words, carefully arranged
