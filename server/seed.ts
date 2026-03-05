@@ -16,7 +16,7 @@ for the next phase.`,
     sortOrder: 1,
   },
   {
-    title: "a conversation",
+    title: "a silent conversation",
     content: `she talks to the moon. every night. 
 looks up towards the sky, 
 speaking to the bright figure. 
@@ -25,6 +25,7 @@ so lonely while not being alone.
 feeling like an outcast 
 while the rest of the stars twinkle. 
 the moon is her companion.`,
+    epigraph: "everything and nothing at all",
     collection: "celestial cosmos",
     dateWritten: "winter, 2023",
     sortOrder: 2,
