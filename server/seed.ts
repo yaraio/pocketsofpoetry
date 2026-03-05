@@ -3,69 +3,41 @@ import { poems } from "@shared/schema";
 
 const samplePoems = [
   {
-    title: "the space between breaths",
-    content: `there is a place i go
-when the world grows too loud,
-a space between breaths
-where silence wears a crown.
-
-i find it in the pause
-before a sentence ends,
-in the moment your eyes close
-and the universe suspends.
-
-it lives in morning light
-that spills across the floor,
-in the quiet understanding
-of a half-open door.
-
-some say time is a river
-that carries us along,
-but i have learned to linger
-in the spaces between song.`,
-    epigraph: "for the quiet ones",
-    collection: "whispered things",
-    dateWritten: "autumn, 2024",
+    title: "eclipse",
+    content: `the crescent is simply just
+the moon without her lover
+but she never frets
+for she is certain
+that they will return 
+for the next phase.`,
+    epigraph: "there are no shadows without light",
+    collection: "celestial cosmos",
+    dateWritten: "winter, 2024",
     sortOrder: 1,
   },
   {
-    title: "paper boats",
-    content: `we folded our secrets into paper boats
-and set them down the rain-swollen gutters,
-watched them carry our confessions
-past the houses of strangers.
-
-yours was creased with apologies,
-mine with the names of things
-i wanted but never said aloud—
-small hungers, bright and winged.
-
-the water took them both
-the same way evening takes the light:
-gently, without asking permission,
-into something we call night.`,
-    collection: "whispered things",
-    dateWritten: "winter, 2024",
+    title: "a conversation",
+    content: `she talks to the moon. every night. 
+looks up towards the sky, 
+speaking to the bright figure. 
+because no one else will understand how she can feel 
+so lonely while not being alone. 
+feeling like an outcast 
+while the rest of the stars twinkle. 
+the moon is her companion.`,
+    collection: "celestial cosmos",
+    dateWritten: "winter, 2023",
     sortOrder: 2,
   },
   {
-    title: "on keeping bees",
-    content: `my grandmother kept bees
-the way some people keep promises—
-with steady hands and a faith
-that sweetness would come.
-
-she said the trick is stillness.
-if you are calm enough,
-they will mistake you for a flower
-and tell you everything.
-
-i think of her in grocery stores
-when i hold a jar of honey up to light,
-how gold looks different
-when you know what it cost.`,
-    epigraph: "in memory of M.",
-    collection: "root & bone",
+    title: "when hearts touch",
+    content: `to hug is one of the most loving gestures
+two people in a tender embrace
+hearts touching
+and connecting
+saying so much 
+with no words at all`,
+    collection: "the little things",
     dateWritten: "spring, 2025",
     sortOrder: 3,
   },
@@ -90,7 +62,7 @@ every day i discover
 new borders, new horizons,
 and i begin again
 this atlas of attention.`,
-    collection: "root & bone",
+    collection: "the little things",
     dateWritten: "summer, 2025",
     sortOrder: 4,
   },
