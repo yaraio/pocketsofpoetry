@@ -1,5 +1,5 @@
 import { db } from "./storage";
-import { poems } from "@shared/schema";
+import { poems, writings } from "@shared/schema";
 
 const samplePoems = [
   {
@@ -206,15 +206,98 @@ the one who noticed.`,
   },
 ];
 
+const sampleWritings = [
+  {
+    title: "The Lantern Keeper",
+    content: `There was a woman who lived at the edge of a town no one visited anymore. She kept a lantern burning in her window, not because she expected anyone to come, but because she believed that light, once lit, had a responsibility to stay.
+
+The town had emptied slowly, the way a river dries — first the edges, then the center. Families packed their things into cars and drove toward cities with names that sounded like promises. But the woman stayed. She had made a deal with the house, she said, and she intended to keep it.
+
+Every evening, she filled the lantern with oil she pressed from sunflowers she grew in the yard. The flowers were taller than her by midsummer, their broad faces tracking the sun like loyal dogs watching their owner cross a field. She spoke to them sometimes, not in words exactly, but in the language of tending — water at dawn, weeding at dusk, a gentle hand on a drooping stem.
+
+The lantern threw its light across the porch and into the road, which was more grass than gravel now. Moths came, of course, and sometimes a fox would pause at the edge of the glow, its eyes two bright coins, before vanishing into the dark.
+
+One autumn, a traveler appeared. He was young and tired, with dust on his boots and a question in his face. He saw the light from half a mile away and walked toward it the way a person walks toward a memory they can't quite place.
+
+"Why do you keep it burning?" he asked, standing at the edge of the porch.
+
+The woman considered this. She had been asked before, years ago, by the last neighbor to leave. She had given a different answer then — something about safety, about being seen. But time had worn that answer smooth, and underneath it she found a truer one.
+
+"Because the dark doesn't need any help," she said.
+
+The traveler stayed the night. In the morning, he left, but he carried the light with him — not in his hands, but in the way he walked, which was slower now, and more deliberate, as though he had learned that some things are worth pausing for.
+
+The woman watched him go from her porch. Then she turned to her sunflowers, which were beginning to bow their heads toward seed, and she thought about how everything that gives light eventually learns to let go of it.
+
+She filled the lantern anyway.`,
+    type: "story",
+    epigraph: "for those who tend what others leave behind",
+    dateWritten: "autumn, 2024",
+    sortOrder: 1,
+  },
+  {
+    title: "On the Practice of Slowness",
+    content: `I have been thinking about slowness. Not laziness — that is a different animal, one that sleeps in the tall grass and startles when you step too close. Slowness is deliberate. It is the act of choosing to move through the world at a pace that allows you to actually see it.
+
+We have built a civilization on speed. Fast food, fast fashion, fast answers. We carry devices in our pockets that deliver the whole of human knowledge in fractions of a second, and we are annoyed when they take too long. We have confused velocity with value, as though the worth of a life could be measured by how quickly it was lived.
+
+But consider the things that matter most. A friendship is not built in a day. A garden does not bloom on command. The best conversations are the ones with long pauses in them, where both people are thinking, really thinking, about what the other has said.
+
+I learned this from bread. Not the kind that comes in plastic bags with an expiration date printed in optimistic ink, but the kind you make with your hands — flour, water, salt, time. Bread dough does not care about your schedule. It rises when it rises. You can punch it down and it will rise again, patient as a saint.
+
+The first time I baked bread, I was twenty-three and living alone in a city that moved like a river in flood. Everything was urgent. Everything was now. I found a recipe that said "let the dough rest for two hours" and I thought: who has two hours? But I was lonely, and loneliness makes you willing to try things you would otherwise dismiss.
+
+So I waited. I sat in my kitchen and watched the dough through the clear bowl, and something in me settled. It was the first time in months I had done nothing and felt no guilt about it. The dough was my permission slip. I was not wasting time; I was baking.
+
+Since then I have become a student of slowness. I walk when I could drive. I write letters when I could text. I read books that are longer than they need to be, because I have come to believe that efficiency is not always a virtue. Sometimes the point is the journey. Sometimes the extra pages are where the real story lives.
+
+There is a Japanese concept called "ma" — the space between. It is the silence between notes that makes music. The pause between breaths that makes us alive. We are so afraid of emptiness that we fill every gap with noise, but the gaps are where meaning lives.
+
+I am not suggesting we abandon progress. I am suggesting we stop confusing busyness with purpose. That we learn to sit with the dough and watch it rise. That we remember: the things that last are the things that took time.`,
+    type: "essay",
+    dateWritten: "spring, 2025",
+    sortOrder: 2,
+  },
+  {
+    title: "The Clockmaker's Daughter",
+    content: `My father fixed clocks the way a surgeon fixes hearts — with steady hands and a belief that everything broken was just a thing that had forgotten how to work.
+
+His workshop smelled of oil and brass and the particular kind of dust that accumulates in rooms where time is taken apart and put back together. Clocks lined every wall, every shelf, every surface. Some ticked. Some didn't. All of them, he said, were still keeping time — just not the kind you could read on a dial.
+
+I grew up inside that sound. The ticking was my lullaby, my background music, the rhythm beneath every homework assignment and every whispered phone call with friends. When I left for college, the silence of my dorm room kept me awake for weeks. I had not realized until then that I had been raised inside a heartbeat.
+
+He taught me things without meaning to. That patience is not passive — it is the most active form of love. That the smallest gear in a clock is often the most important. That when something stops working, the answer is almost never to throw it away.
+
+"People are like clocks," he told me once, bent over a pocket watch from 1903. "They stop for all kinds of reasons. Sometimes a spring breaks. Sometimes they just need winding. The trick is figuring out which."
+
+He wound everyone he met. Not with tools, but with attention. He listened the way he worked — carefully, completely, as though the person speaking were a mechanism he was trying to understand. People left his shop feeling repaired, though they had come in only to drop off a clock.
+
+When he died, the clocks in his workshop stopped one by one, as though they knew. I wound them again, but they sounded different without him there. The ticking was the same, but the silence between the ticks had changed. It was heavier now. It held more.
+
+I kept the workshop. I don't fix clocks — I never learned the mechanics — but I sit in there sometimes, among the quiet faces and still hands, and I listen to the ones that are still running. They sound like him. They sound like the particular kind of stubbornness that refuses to believe anything is ever truly finished.
+
+Sometimes I wind the ones that have stopped, just to hear them start again. It never lasts. They run for a day, maybe two, and then fall silent. But for those few hours, the room sounds the way it used to, and I am small again, sitting on a stool in the corner, watching my father bring things back to life.`,
+    type: "story",
+    epigraph: "for my father, who fixed more than clocks",
+    dateWritten: "winter, 2025",
+    sortOrder: 3,
+  },
+];
+
 export async function seedPoems() {
-  const existing = await db.select().from(poems);
-  if (existing.length > 0) {
-    return;
+  const existingPoems = await db.select().from(poems);
+  if (existingPoems.length === 0) {
+    for (const poem of samplePoems) {
+      await db.insert(poems).values(poem);
+    }
+    console.log(`Seeded ${samplePoems.length} poems`);
   }
 
-  for (const poem of samplePoems) {
-    await db.insert(poems).values(poem);
+  const existingWritings = await db.select().from(writings);
+  if (existingWritings.length === 0) {
+    for (const writing of sampleWritings) {
+      await db.insert(writings).values(writing);
+    }
+    console.log(`Seeded ${sampleWritings.length} writings`);
   }
-
-  console.log(`Seeded ${samplePoems.length} poems`);
 }

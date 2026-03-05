@@ -43,21 +43,17 @@ export default function About() {
 
             <div className="space-y-6 font-serif text-foreground/75 leading-relaxed text-sm md:text-base" data-testid="text-about-content">
               <p>
-                Hello. I'm a writer who believes that words are best when they're honest, 
-                even when honesty is uncomfortable. I write poetry and prose about the things 
-                that keep me up at night — love, longing, the cosmos, and the quiet moments 
+                Hello! I'm a writer who believes that vulnerability and raw emotion compose the greatest strength of humanity. I write poetry and prose about the things 
+                that keep me up at night, where my mind goes when the world becomes still — love, longing, the cosmos, and the quiet moments 
                 in between.
               </p>
 
               <p>
-                My work lives at the intersection of the celestial and the intimate. I find 
-                metaphors in black holes and tenderness in the spaces between stars. I believe 
-                that the universe is a love letter we haven't finished reading.
+                The words I pour onto the page resemble the center of my work. Emotion, intimacy, connection, vulnerability. What it means to be human. Finding the greatest significance in the smallest, most seemengly mundane things. Embracing all aspects of life, the complete cycle of humanity and living. 
               </p>
 
               <p>
-                When I'm not writing, I'm probably staring at the sky, making tea, or having 
-                a silent conversation with the moon.
+                When I'm not writing, I'm probably watching the night sky, petting my cat, or going to the gym. My greatest hope is that my words evoke emotion; whether its feelings you didn't know you had, or comfort knowing that you're not alone, every word corresponds to a feeling, emulating a completedness that makes you feel seen.
               </p>
 
               <p className="font-handwriting text-base md:text-lg text-foreground/60 pt-4">
