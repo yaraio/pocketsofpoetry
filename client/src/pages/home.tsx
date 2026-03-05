@@ -42,6 +42,24 @@ export default function Home() {
           <p className="font-serif text-muted-foreground text-sm italic tracking-wide">
             whimsy and words, straight from the heart
           </p>
+
+          <div
+            className="mt-6 flex items-center justify-center gap-6"
+            data-testid="nav-site-links"
+          >
+            <Link href="/writing" data-testid="link-writing">
+              <span className="font-serif text-xs italic text-muted-foreground/40 tracking-wide cursor-pointer hover-elevate rounded-sm px-2 py-1">
+                stories & essays
+              </span>
+            </Link>
+            <span className="text-muted-foreground/20 text-xs">·</span>
+            <Link href="/about" data-testid="link-about">
+              <span className="font-serif text-xs italic text-muted-foreground/40 tracking-wide cursor-pointer hover-elevate rounded-sm px-2 py-1">
+                about the author
+              </span>
+            </Link>
+          </div>
+
           <Flourish className="mt-8" />
         </motion.header>
 
@@ -109,28 +127,8 @@ export default function Home() {
           </motion.div>
         )}
 
-        <motion.nav
-          className="mt-14 flex items-center justify-center gap-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          data-testid="nav-site-links"
-        >
-          <Link href="/writing" data-testid="link-writing">
-            <span className="font-serif text-xs italic text-muted-foreground/40 tracking-wide cursor-pointer hover-elevate rounded-sm px-2 py-1">
-              stories & essays
-            </span>
-          </Link>
-          <span className="text-muted-foreground/20 text-xs">·</span>
-          <Link href="/about" data-testid="link-about">
-            <span className="font-serif text-xs italic text-muted-foreground/40 tracking-wide cursor-pointer hover-elevate rounded-sm px-2 py-1">
-              about the author
-            </span>
-          </Link>
-        </motion.nav>
-
         <motion.footer
-          className="text-center mt-10 mb-8"
+          className="text-center mt-16 mb-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
