@@ -29,6 +29,69 @@ the moon is her companion.`,
     dateWritten: "winter, 2023",
     sortOrder: 2,
   },
+
+
+  {
+    title: "his current",
+    content: `sagittarius A* takes his time 
+pulling harder and faster 
+finding his prized possessions within the mix 
+of billions of celestial objects 
+looking for the special something 
+they feel the connection too
+they feel the force, the energy, the spark, 
+but before they know it
+looking to their right and left
+others 
+just like them 
+with the same hopes 
+of becoming his special being 
+of being the reason for the ashes and colors
+of being a part of something bigger
+of finally being noticed by the entire galaxy 
+as they get closer and closer 
+racing and competing 
+feeling the heat, the adrenaline, the hope
+almost there
+he’s found his match.`,
+    epigraph: "a black hole that's not empty",
+    collection: "celestial cosmos",
+    dateWritten: "summer, 2025",
+    sortOrder: 3,
+  },
+
+  {
+    title: "the spark of life",
+    content: `among the chaos of space
+a black hole resides 
+lonely, dark and dull, the spark once there 
+now just a memory 
+hope dwindling, swallowed with the doubt and darkness 
+through the abyss, a glimmer of light 
+a sliver of faith, gold rays beaming through the shadows 
+the murk of thousands of years
+being severed in a second 
+a star
+gleaming and confident 
+shimmering and shining with potential 
+reflecting onto the black hole 
+as it remembers what it once was 
+as the star drifts closer 
+a glimpse of blackness flickers in its center 
+just for a moment 
+but that doesn’t stop its smile 
+as the two objects collide
+the glorious radiance consuming them both 
+becoming one 
+their love and connection 
+igniting light that will continue 
+forevermore.`,
+    epigraph: "forming nothing while being everything",
+    collection: "celestial cosmos",
+    dateWritten: "summer, 2025",
+    sortOrder: 4,
+  },
+  
   {
     title: "when hearts touch",
     content: `to hug is one of the most loving gestures
@@ -39,7 +102,7 @@ saying so much
 with no words at all`,
     collection: "the little things",
     dateWritten: "spring, 2025",
-    sortOrder: 3,
+    sortOrder: 5,
   },
   {
     title: "cartography of small things",
@@ -64,7 +127,7 @@ and i begin again
 this atlas of attention.`,
     collection: "the little things",
     dateWritten: "summer, 2025",
-    sortOrder: 4,
+    sortOrder: 6,
   },
   {
     title: "instructions for a rainy afternoon",
@@ -92,7 +155,7 @@ notice how the day
 doesn't seem to mind.`,
     collection: "daily devotions",
     dateWritten: "february, 2025",
-    sortOrder: 5,
+    sortOrder: 7,
   },
   {
     title: "what the mirror knows",
@@ -115,7 +178,7 @@ still here.
 still becoming.`,
     collection: "daily devotions",
     dateWritten: "january, 2025",
-    sortOrder: 6,
+    sortOrder: 8,
   },
   {
     title: "letter to no one",
@@ -138,7 +201,7 @@ of something you once loved.
 yours,
 the one who noticed.`,
     dateWritten: "march, 2025",
-    sortOrder: 7,
+    sortOrder: 9,
   },
 ];
 

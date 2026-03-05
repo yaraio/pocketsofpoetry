@@ -40,7 +40,7 @@ export default function Home() {
             pockets of poetry
           </h1>
           <p className="font-serif text-muted-foreground text-sm italic tracking-wide">
-            a collection of words, carefully arranged
+            whimsy and words straight from the heart
           </p>
           <Flourish className="mt-8" />
         </motion.header>
