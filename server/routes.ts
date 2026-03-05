@@ -6,11 +6,18 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  app.get("/api/poems", async (_req, res) => {
+    const poems = await storage.getPoems();
+    res.json(poems);
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get("/api/poems/:id", async (req, res) => {
+    const poem = await storage.getPoem(req.params.id);
+    if (!poem) {
+      return res.status(404).json({ message: "Poem not found" });
+    }
+    res.json(poem);
+  });
 
   return httpServer;
 }
