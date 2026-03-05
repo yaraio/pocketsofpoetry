@@ -130,7 +130,7 @@ export default function WritingPage() {
         >
           <Flourish className="mb-4" />
           <p className="text-xs text-muted-foreground/40 font-serif italic tracking-wide">
-            written with ink & emotion
+            written with ink & emotion | © 2026
           </p>
         </motion.footer>
       </div>
