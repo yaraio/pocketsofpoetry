@@ -1,4 +1,4 @@
-import { type Poem, type InsertPoem, type User, type InsertUser, poems, users } from "@shared/schema";
+import { type Poem, type InsertPoem, type Writing, type InsertWriting, type User, type InsertUser, poems, writings, users } from "@shared/schema";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
@@ -13,6 +13,9 @@ export interface IStorage {
   getPoems(): Promise<Poem[]>;
   getPoem(id: string): Promise<Poem | undefined>;
   createPoem(poem: InsertPoem): Promise<Poem>;
+  getWritings(): Promise<Writing[]>;
+  getWriting(id: string): Promise<Writing | undefined>;
+  createWriting(writing: InsertWriting): Promise<Writing>;
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
@@ -30,6 +33,20 @@ export class DatabaseStorage implements IStorage {
 
   async createPoem(poem: InsertPoem): Promise<Poem> {
     const result = await db.insert(poems).values(poem).returning();
+    return result[0];
+  }
+
+  async getWritings(): Promise<Writing[]> {
+    return db.select().from(writings).orderBy(writings.sortOrder);
+  }
+
+  async getWriting(id: string): Promise<Writing | undefined> {
+    const result = await db.select().from(writings).where(eq(writings.id, id));
+    return result[0];
+  }
+
+  async createWriting(writing: InsertWriting): Promise<Writing> {
+    const result = await db.insert(writings).values(writing).returning();
     return result[0];
   }
 

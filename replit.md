@@ -10,13 +10,17 @@ A beautiful, whimsical poetry showcase website with paper-like pages, handwritin
 - **Styling**: Custom paper textures, handwriting font support, warm parchment color palette
 
 ## Key Files
-- `shared/schema.ts` - Poem data model (title, content, epigraph, collection, dateWritten, sortOrder)
-- `server/routes.ts` - GET /api/poems, GET /api/poems/:id
-- `server/seed.ts` - Sample poem seeding
+- `shared/schema.ts` - Poem + Writing data models
+- `server/routes.ts` - GET /api/poems, GET /api/poems/:id, GET /api/writings, GET /api/writings/:id
+- `server/seed.ts` - Sample poem + writing seeding
 - `server/storage.ts` - Database storage layer using Drizzle
-- `client/src/pages/home.tsx` - Table of contents page with collections
+- `client/src/pages/home.tsx` - Table of contents page with collections + nav links
 - `client/src/pages/poem.tsx` - Individual poem display on paper-like page
+- `client/src/pages/about.tsx` - About the author page
+- `client/src/pages/writing-list.tsx` - Stories & essays listing page
+- `client/src/pages/writing.tsx` - Individual writing with page-turning book reader
 - `client/src/components/paper-page.tsx` - Paper texture, flourish, and corner decorations
+- `client/src/components/book-reader.tsx` - Page-turning reader with curl animation
 - `client/src/components/theme-toggle.tsx` - Light/dark mode toggle
 
 ## Custom Font Setup

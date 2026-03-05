@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -19,6 +19,23 @@ export const insertPoemSchema = createInsertSchema(poems).omit({
 
 export type InsertPoem = z.infer<typeof insertPoemSchema>;
 export type Poem = typeof poems.$inferSelect;
+
+export const writings = pgTable("writings", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  type: text("type").notNull(),
+  epigraph: text("epigraph"),
+  dateWritten: text("date_written"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const insertWritingSchema = createInsertSchema(writings).omit({
+  id: true,
+});
+
+export type InsertWriting = z.infer<typeof insertWritingSchema>;
+export type Writing = typeof writings.$inferSelect;
 
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
