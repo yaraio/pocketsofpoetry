@@ -3,7 +3,7 @@ import { useParams, Link } from "wouter";
 import { type Poem } from "@shared/schema";
 import { PaperPage, Flourish, FloralCorner } from "@/components/paper-page";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ArrowLeft, Feather } from "lucide-react";
+import { Feather } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function PoemPage() {
@@ -25,23 +25,18 @@ export default function PoemPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="fixed top-4 left-4 z-50">
+        <Link href="/" data-testid="link-back-home">
+          <span className="font-handwriting text-lg text-muted-foreground/50 cursor-pointer hover-elevate rounded-sm px-2 py-1" data-testid="text-corner-title">
+            pockets of poetry
+          </span>
+        </Link>
+      </div>
       <div className="fixed top-4 right-4 z-50">
         <ThemeToggle />
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-12 md:py-20">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-        >
-          <Link href="/" data-testid="link-back-home">
-            <span className="inline-flex items-center gap-2 text-sm text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-200 cursor-pointer mb-8 font-serif italic">
-              <ArrowLeft className="w-3.5 h-3.5" />
-              back to contents
-            </span>
-          </Link>
-        </motion.div>
 
         {isLoading ? (
           <PaperPage className="p-10 md:p-16">
