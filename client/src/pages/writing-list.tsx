@@ -3,7 +3,8 @@ import { Link } from "wouter";
 import { type Writing } from "@shared/schema";
 import { PaperPage, Flourish, FloralCorner } from "@/components/paper-page";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { BookOpen } from "lucide-react";
+import { AmbientMusicToggle } from "@/components/ambient-music";
+import { BookOpen, PenLine } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function WritingList() {
@@ -23,7 +24,8 @@ export default function WritingList() {
           </span>
         </Link>
       </div>
-      <div className="fixed top-4 right-4 z-50">
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <AmbientMusicToggle />
         <ThemeToggle />
       </div>
 
@@ -71,22 +73,8 @@ export default function WritingList() {
               <FloralCorner position="bottom-left" />
               <FloralCorner position="bottom-right" />
 
-              {stories.length > 0 && (
-                <div className="mb-8">
-                  <h3 className="font-serif text-xs tracking-[0.3em] uppercase text-muted-foreground/50 mb-4 text-center">
-                    stories
-                  </h3>
-                  <ul className="space-y-1" data-testid="list-stories">
-                    {stories.map((writing, i) => (
-                      <WritingEntry key={writing.id} writing={writing} index={i} />
-                    ))}
-                  </ul>
-                  {essays.length > 0 && <Flourish className="mt-6" />}
-                </div>
-              )}
-
               {essays.length > 0 && (
-                <div>
+                <div className="mb-8">
                   <h3 className="font-serif text-xs tracking-[0.3em] uppercase text-muted-foreground/50 mb-4 text-center">
                     essays
                   </h3>
@@ -95,6 +83,34 @@ export default function WritingList() {
                       <WritingEntry key={writing.id} writing={writing} index={i} />
                     ))}
                   </ul>
+                  <Flourish className="mt-6" />
+                </div>
+              )}
+
+              {stories.length > 0 && (
+                <div>
+                  <h3 className="font-serif text-xs tracking-[0.3em] uppercase text-muted-foreground/50 mb-4 text-center">
+                    stories
+                  </h3>
+                  <ul className="space-y-1" data-testid="list-stories">
+                    {stories.map((writing, i) => (
+                      <WritingEntry key={writing.id} writing={writing} index={i} />
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {stories.length === 0 && (
+                <div>
+                  <h3 className="font-serif text-xs tracking-[0.3em] uppercase text-muted-foreground/50 mb-4 text-center">
+                    stories
+                  </h3>
+                  <div className="flex items-center justify-center gap-2 py-4">
+                    <PenLine className="w-3.5 h-3.5 text-muted-foreground/25" strokeWidth={1.5} />
+                    <p className="font-serif text-xs italic text-muted-foreground/30 tracking-wide">
+                      in progress — something is being written
+                    </p>
+                  </div>
                 </div>
               )}
 

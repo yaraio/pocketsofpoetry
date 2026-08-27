@@ -1,3 +1,21 @@
+/* Seasonal tones — only apply in light mode */
+html:not(.dark) body.season-spring {
+  --background: 42 28% 95%;
+  --card: 43 32% 96%;
+}
+html:not(.dark) body.season-summer {
+  --background: 45 35% 95%;
+  --card: 46 38% 97%;
+}
+html:not(.dark) body.season-autumn {
+  --background: 28 30% 93%;
+  --card: 29 34% 94%;
+}
+html:not(.dark) body.season-winter {
+  --background: 210 18% 94%;
+  --card: 210 20% 96%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -169,7 +187,7 @@
     );
 }
 
-.dark .paper-texture {
+html.dark .paper-texture {
   background:
     linear-gradient(
       to bottom,
@@ -177,7 +195,7 @@
       hsl(30 8% 12%) 30%,
       hsl(28 8% 11%) 70%,
       hsl(26 6% 10%) 100%
-    );
+    ) !important;
 }
 
 .paper-texture::before {
@@ -193,7 +211,7 @@
   pointer-events: none;
 }
 
-.dark .paper-texture::before {
+html.dark .paper-texture::before {
   opacity: 0.06;
   background-image:
     radial-gradient(circle at 20% 30%, hsl(30 15% 60%) 1px, transparent 1px),
@@ -209,7 +227,7 @@
     inset 0 0 60px rgba(139, 115, 85, 0.02);
 }
 
-.dark .paper-shadow {
+html.dark .paper-shadow {
   box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.2),
     0 4px 12px rgba(0, 0, 0, 0.15),
@@ -237,7 +255,7 @@
   );
 }
 
-.dark .paper-edge-left::after {
+html.dark .paper-edge-left::after {
   background: linear-gradient(
     to bottom,
     transparent,
@@ -256,7 +274,7 @@
   color: hsl(30 15% 60%);
 }
 
-.dark .flourish-divider {
+html.dark .flourish-divider {
   color: hsl(30 10% 40%);
 }
 
@@ -316,7 +334,7 @@
   background-position: 0 0.15em;
 }
 
-.dark .poem-lines {
+html.dark .poem-lines {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent,

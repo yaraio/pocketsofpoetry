@@ -9,6 +9,7 @@ import PoemPage from "@/pages/poem";
 import About from "@/pages/about";
 import WritingList from "@/pages/writing-list";
 import WritingPage from "@/pages/writing";
+import GuestBook from "@/pages/guestbook";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/writing" component={WritingList} />
       <Route path="/writing/:id" component={WritingPage} />
+      <Route path="/guestbook" component={GuestBook} />
       <Route component={NotFound} />
     </Switch>
   );

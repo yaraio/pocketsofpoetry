@@ -1,13 +1,4 @@
-import { type Poem, type InsertPoem, type Writing, type InsertWriting, type User, type InsertUser, poems, writings, users } from "@shared/schema";
-import { eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/node-postgres";
-import pg from "pg";
-
-const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-});
-
-export const db = drizzle(pool);
+import { type Poem, type InsertPoem, type Writing, type InsertWriting, type User, type InsertUser } from "@shared/schema";
 
 export interface IStorage {
   getPoems(): Promise<Poem[]>;
@@ -21,49 +12,59 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
 }
 
-export class DatabaseStorage implements IStorage {
+function generateId() {
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+class MemoryStorage implements IStorage {
+  private poems: Poem[] = [];
+  private writings: Writing[] = [];
+  private users: User[] = [];
+
   async getPoems(): Promise<Poem[]> {
-    return db.select().from(poems).orderBy(poems.sortOrder);
+    return [...this.poems].sort((a, b) => a.sortOrder - b.sortOrder);
   }
 
   async getPoem(id: string): Promise<Poem | undefined> {
-    const result = await db.select().from(poems).where(eq(poems.id, id));
-    return result[0];
+    return this.poems.find((p) => p.id === id);
   }
 
   async createPoem(poem: InsertPoem): Promise<Poem> {
-    const result = await db.insert(poems).values(poem).returning();
-    return result[0];
+    const newPoem: Poem = { id: generateId(), sortOrder: 0, epigraph: null, collection: null, dateWritten: null, ...poem };
+    this.poems.push(newPoem);
+    return newPoem;
   }
 
   async getWritings(): Promise<Writing[]> {
-    return db.select().from(writings).orderBy(writings.sortOrder);
+    return [...this.writings].sort((a, b) => a.sortOrder - b.sortOrder);
   }
 
   async getWriting(id: string): Promise<Writing | undefined> {
-    const result = await db.select().from(writings).where(eq(writings.id, id));
-    return result[0];
+    return this.writings.find((w) => w.id === id);
   }
 
   async createWriting(writing: InsertWriting): Promise<Writing> {
-    const result = await db.insert(writings).values(writing).returning();
-    return result[0];
+    const newWriting: Writing = { id: generateId(), sortOrder: 0, epigraph: null, dateWritten: null, ...writing };
+    this.writings.push(newWriting);
+    return newWriting;
   }
 
   async getUser(id: string): Promise<User | undefined> {
-    const result = await db.select().from(users).where(eq(users.id, id));
-    return result[0];
+    return this.users.find((u) => u.id === id);
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    const result = await db.select().from(users).where(eq(users.username, username));
-    return result[0];
+    return this.users.find((u) => u.username === username);
   }
 
   async createUser(user: InsertUser): Promise<User> {
-    const result = await db.insert(users).values(user).returning();
-    return result[0];
+    const newUser: User = { id: generateId(), ...user };
+    this.users.push(newUser);
+    return newUser;
   }
 }
 
-export const storage = new DatabaseStorage();
+export const storage = new MemoryStorage();
+
+// stub so seed.ts import of db doesn't break
+export const db = null as any;

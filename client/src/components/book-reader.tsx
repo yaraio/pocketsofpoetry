@@ -1,6 +1,38 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// Decode the MP3 into a raw AudioBuffer once at startup.
+// Replaying a buffer via Web Audio API is completely instantaneous —
+// no file I/O, no decode delay, no cloning overhead.
+let _ctx: AudioContext | null = null;
+let _buffer: AudioBuffer | null = null;
+
+function getCtx(): AudioContext {
+  if (!_ctx) _ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+  return _ctx;
+}
+
+// Decode once at module load — file is now ~13KB so this is near-instant
+if (typeof window !== "undefined") {
+  fetch("/page-turn.mp3")
+    .then((r) => r.arrayBuffer())
+    .then((ab) => getCtx().decodeAudioData(ab))
+    .then((buf) => { _buffer = buf; })
+    .catch(() => {});
+}
+
+function playPageTurnSound() {
+  try {
+    const ctx = getCtx();
+    if (ctx.state === "suspended") ctx.resume();
+    if (!_buffer) return;
+    const src = ctx.createBufferSource();
+    src.buffer = _buffer;
+    src.connect(ctx.destination);
+    src.start(ctx.currentTime); // schedule at exact current time, no queuing delay
+  } catch (_) {}
+}
+
 interface BookReaderProps {
   content: string;
   title: string;
@@ -40,6 +72,7 @@ export function BookReader({ content, title }: BookReaderProps) {
 
   const goNext = useCallback(() => {
     if (currentPage < totalPages - 1) {
+      playPageTurnSound();
       setDirection(1);
       setCurrentPage((p) => p + 1);
     }
@@ -47,6 +80,7 @@ export function BookReader({ content, title }: BookReaderProps) {
 
   const goPrev = useCallback(() => {
     if (currentPage > 0) {
+      playPageTurnSound();
       setDirection(-1);
       setCurrentPage((p) => p - 1);
     }
@@ -116,7 +150,7 @@ export function BookReader({ content, title }: BookReaderProps) {
               </h2>
             )}
 
-            <div className="font-serif text-sm md:text-base leading-[1.9] text-foreground/80 space-y-5" data-testid="text-book-content">
+            <div className="font-handwriting text-sm md:text-base leading-[1.9] text-foreground/80 space-y-5" data-testid="text-book-content">
               {pages[currentPage].split(/\n\s*\n/).map((para, i) => (
                 <p key={i} className="indent-8 first:indent-0">
                   {para}

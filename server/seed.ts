@@ -1,5 +1,4 @@
-import { db } from "./storage";
-import { poems, writings } from "@shared/schema";
+import { storage } from "./storage";
 
 const samplePoems = [
   {
@@ -30,8 +29,6 @@ the moon is her companion.`,
     dateWritten: "winter, 2023",
     sortOrder: 2,
   },
-
-
   {
     title: "his current",
     content: `sagittarius A* takes his time 
@@ -54,13 +51,12 @@ as they get closer and closer
 racing and competing 
 feeling the heat, the adrenaline, the hope
 almost there
-he’s found his match.`,
+he's found his match.`,
     epigraph: "a black hole that's not empty",
     collection: "celestial cosmos",
     dateWritten: "summer, 2025",
     sortOrder: 3,
   },
-
   {
     title: "the spark of life",
     content: `among the chaos of space
@@ -80,7 +76,7 @@ as it remembers what it once was
 as the star drifts closer 
 a glimpse of blackness flickers in its center 
 just for a moment 
-but that doesn’t stop its smile 
+but that doesn't stop its smile 
 as the two objects collide
 the glorious radiance consuming them both 
 becoming one 
@@ -92,7 +88,6 @@ forevermore.`,
     dateWritten: "summer, 2025",
     sortOrder: 4,
   },
-  
   {
     title: "when hearts touch",
     content: `to hug is one of the most loving gestures
@@ -105,198 +100,118 @@ with no words at all`,
     dateWritten: "spring, 2025",
     sortOrder: 5,
   },
-  {
-    title: "cartography of small things",
-    content: `i am learning to map
-the country of your collarbone,
-the archipelago of freckles
-along your left shoulder.
-
-there are rivers here
-i have no names for,
-valleys that hum
-with a frequency only skin can hear.
-
-i chart the distance
-between your laughter and your silence—
-a territory so vast
-it takes a whole life to cross.
-
-every day i discover
-new borders, new horizons,
-and i begin again
-this atlas of attention.`,
-    collection: "the little things",
-    dateWritten: "summer, 2025",
-    sortOrder: 6,
-  },
-  {
-    title: "instructions for a rainy afternoon",
-    content: `first, open a window—
-not all the way, just enough
-for the sound to enter
-like a guest who knows the house.
-
-boil water.
-let the kettle sing
-its one old song.
-
-then sit.
-not to do anything,
-but to practice the ancient art
-of being a body in a room
-while the sky empties itself
-of all that it was holding.
-
-notice how the rain
-doesn't apologize
-for interrupting the day.
-
-notice how the day
-doesn't seem to mind.`,
-    collection: "daily devotions",
-    dateWritten: "february, 2025",
-    sortOrder: 7,
-  },
-  {
-    title: "what the mirror knows",
-    content: `the mirror knows your morning face—
-the one before you assemble
-your features into something presentable,
-before you decide which version to wear.
-
-it has seen you cry
-with your mouth open,
-ugly and honest.
-it has seen you practice bravery.
-
-it holds no judgment,
-only light,
-and the light says:
-here you are again.
-
-still here.
-still becoming.`,
-    collection: "daily devotions",
-    dateWritten: "january, 2025",
-    sortOrder: 8,
-  },
-  {
-    title: "letter to no one",
-    content: `dear you,
-or whoever you are
-when no one is watching—
-
-i wanted to tell you
-that the sky did something extraordinary today.
-it turned the colour of an apricot
-and i had no one to show.
-
-so i'm writing it down
-in case you need proof
-that beauty still arrives
-uninvited, unannounced,
-wearing the exact shade
-of something you once loved.
-
-yours,
-the one who noticed.`,
-    dateWritten: "march, 2025",
-    sortOrder: 9,
-  },
 ];
 
 const sampleWritings = [
   {
-    title: "The Lantern Keeper",
-    content: `There was a woman who lived at the edge of a town no one visited anymore. She kept a lantern burning in her window, not because she expected anyone to come, but because she believed that light, once lit, had a responsibility to stay.
-
-The town had emptied slowly, the way a river dries — first the edges, then the center. Families packed their things into cars and drove toward cities with names that sounded like promises. But the woman stayed. She had made a deal with the house, she said, and she intended to keep it.
-
-Every evening, she filled the lantern with oil she pressed from sunflowers she grew in the yard. The flowers were taller than her by midsummer, their broad faces tracking the sun like loyal dogs watching their owner cross a field. She spoke to them sometimes, not in words exactly, but in the language of tending — water at dawn, weeding at dusk, a gentle hand on a drooping stem.
-
-The lantern threw its light across the porch and into the road, which was more grass than gravel now. Moths came, of course, and sometimes a fox would pause at the edge of the glow, its eyes two bright coins, before vanishing into the dark.
-
-One autumn, a traveler appeared. He was young and tired, with dust on his boots and a question in his face. He saw the light from half a mile away and walked toward it the way a person walks toward a memory they can't quite place.
-
-"Why do you keep it burning?" he asked, standing at the edge of the porch.
-
-The woman considered this. She had been asked before, years ago, by the last neighbor to leave. She had given a different answer then — something about safety, about being seen. But time had worn that answer smooth, and underneath it she found a truer one.
-
-"Because the dark doesn't need any help," she said.
-
-The traveler stayed the night. In the morning, he left, but he carried the light with him — not in his hands, but in the way he walked, which was slower now, and more deliberate, as though he had learned that some things are worth pausing for.
-
-The woman watched him go from her porch. Then she turned to her sunflowers, which were beginning to bow their heads toward seed, and she thought about how everything that gives light eventually learns to let go of it.
-
-She filled the lantern anyway.`,
-    type: "story",
-    epigraph: "for those who tend what others leave behind",
-    dateWritten: "autumn, 2024",
-    sortOrder: 1,
-  },
-  {
-    title: "On the Practice of Slowness",
-    content: `I have been thinking about slowness. Not laziness — that is a different animal, one that sleeps in the tall grass and startles when you step too close. Slowness is deliberate. It is the act of choosing to move through the world at a pace that allows you to actually see it.
-
-We have built a civilization on speed. Fast food, fast fashion, fast answers. We carry devices in our pockets that deliver the whole of human knowledge in fractions of a second, and we are annoyed when they take too long. We have confused velocity with value, as though the worth of a life could be measured by how quickly it was lived.
-
-But consider the things that matter most. A friendship is not built in a day. A garden does not bloom on command. The best conversations are the ones with long pauses in them, where both people are thinking, really thinking, about what the other has said.
-
-I learned this from bread. Not the kind that comes in plastic bags with an expiration date printed in optimistic ink, but the kind you make with your hands — flour, water, salt, time. Bread dough does not care about your schedule. It rises when it rises. You can punch it down and it will rise again, patient as a saint.
-
-The first time I baked bread, I was twenty-three and living alone in a city that moved like a river in flood. Everything was urgent. Everything was now. I found a recipe that said "let the dough rest for two hours" and I thought: who has two hours? But I was lonely, and loneliness makes you willing to try things you would otherwise dismiss.
-
-So I waited. I sat in my kitchen and watched the dough through the clear bowl, and something in me settled. It was the first time in months I had done nothing and felt no guilt about it. The dough was my permission slip. I was not wasting time; I was baking.
-
-Since then I have become a student of slowness. I walk when I could drive. I write letters when I could text. I read books that are longer than they need to be, because I have come to believe that efficiency is not always a virtue. Sometimes the point is the journey. Sometimes the extra pages are where the real story lives.
-
-There is a Japanese concept called "ma" — the space between. It is the silence between notes that makes music. The pause between breaths that makes us alive. We are so afraid of emptiness that we fill every gap with noise, but the gaps are where meaning lives.
-
-I am not suggesting we abandon progress. I am suggesting we stop confusing busyness with purpose. That we learn to sit with the dough and watch it rise. That we remember: the things that last are the things that took time.`,
+    title: "Care of the Self: The Eternal Foundation of Humanity",
     type: "essay",
-    dateWritten: "spring, 2025",
-    sortOrder: 2,
+    dateWritten: "2024",
+    sortOrder: 1,
+    content: `The notion of epimeleia heautou, or caring for the self, is a concept that has been integrated into institutions of power and humankind as a whole since ancient times, and is still foundational to the way society runs modernly. In Michel Foucault's genealogical project on care, as taken from his History of Sexuality, Volumes Two & Three, and Hermeneutics of the Subject, Foucault invites an analysis of the ways in which the care of the self has been shaped and transformed throughout different institutions of power, and how they've influenced modern thinking of the care of the self and using knowledge to find the truth. He also emphasizes the shift in the importance of the care of the self from ancient thinking and societies to modernized institutions. Foucault focuses on the relationship and subordination between knowledge and truth and how it progressed and changed over time; how caring for oneself (epimeleia heautou) is the framework for knowing oneself (gnōthi seauton).
+
+To begin, the care of the self and its relationship with knowledge and truth is a concept that has been continuously explored and practiced for millennia. However, there is a prominent shift in the focus of care before and after the Cartesian Moment of "I think, therefore I am". The Cartesian Moment showed that having knowledge allowed a person to become self-evident and have access to the truth. With knowledge, one knew who they were, and understood their being and the meaning of their existence. This breakthrough idea requalified the notion of knowing oneself and discredited the caring for the self that ancient philosophy highlighted as essential to understanding one's existence. Prior to the Cartesian moment, the care of the self was a fundamental principle in ancient philosophy throughout Greek, Hellenistic, and Roman culture. In ancient Greek culture, there was a subordination of knowing oneself compared to caring for oneself. Knowing oneself was a form of this care and a method of applying this care. The concept of knowing oneself was formulated and crafted with the notion of care; knowledge and truth were bound and connected by care. This principle regulated all rational conduct and truly shaped thinking and rationality. It was seen that the subject must undergo some transformation that changes the subject's being, and only then can he access the truth. The truth wasn't something that was rewarded, but it was an enlightenment; knowledge cannot itself give access to truth alone, but it must transform the subject in order to be classified as such. Knowledge, what is known based on thinking and experiences, will become truth if one becomes who they are supposed to be. One must first know their purpose, and then go through certain experiences and transform to fulfill that purpose. This transformation is where care of the self is implied. Truth is then becoming who one is supposed to be; it defines who one is, and it is through knowing oneself that one can access truth. In order to access this truth, the subject must earn the truth, and must seek it out themselves; it is not merely given to them as a right. It was one's mission and responsibility to care for themselves. However, with the Cartesian Moment, this way of thinking was then seen in a negative connotation, due to a seemingly strict regulation of what one can or cannot do. It was a harsh standard of what one should be, more of an obligation rather than a privilege. It was also seen as withdrawal; one had nothing else to do but to care for oneself, instilling a sense of solidarity and loneliness. As a result, the transition from knowledge to truth now didn't require the notion of care. Knowing the truth now only requires thinking.
+
+For ancient societies, they saw the care for the self as a way of life. Caring for the self was the root of everything in society, and required a lot of reflection to get to know oneself and gain possession of oneself, becoming a lifelong and continuous process. The term, epimeleia heautou (caring for oneself), classifies this care as a particular form of attention; looking inwards towards oneself. Instead of looking on the outside, to the world, and to others, concern must also be given to what is going on inside. This care was reflected through attention towards one's body, with health regimens and physical exercise, and mental care, with meditation. The notions of knowing oneself and caring for the self are intertwined, one is needed for the other. In order to know oneself, one must look inwards, and withdraw into the self. One must detach and only focus solely on oneself. This care also implies "actions exercised on the self by the self", which include meditating, remembering the past, examining one's conscience, and more, in order to know oneself and transform.
+
+To emphasize, the practice of caring for the self in order to access the truth was "identified and united with the art of living itself". The nucleus of this care was applying oneself: turning away from desires, passions, and other interests that are not associated with or a part of oneself. This technique of withdrawal, which occurs when one no longer feels, and is present but detached from the rest of the world, is purifying for one's soul. As a result, one is unaffected by the events that are outside of the self. Additionally, endurance is connected to withdrawal and concentration of the soul, and allows one to tolerate and survive difficulties and resist temptations. In order to access the truth, it was emphasized in early philosophy that one must undergo a transformation, which is shown through care of the self. Converting oneself is turning in towards the self, examining and reflecting on oneself and every thought and action. It is turning away from others, and eventually, the entire outside world. Christian perspective saw this conversion as a single, sudden event that transformed the subject and their being immediately, a complete rebirthing of the self. It was seen as freeing the self; free from their surroundings, not within the self, but for the self. Everything is done for the sole purpose of the self, allowing the soul to "return to its source". The care of the self was seen as a lifelong practice, and only after living this life full of care is when one can reap the benefits of it. Even though old age is truly when one feels accomplished and that they are living, one must not let the rest of their years go to waste. They must live as if they are expecting nothing more in life even from a young age. The phrase consummate vitam ante mortem (we must complete our life before our death), suggests that one should live life to the fullest, as if on its final day.
+
+The relentless and constant task of caring for the self played a vital role in one's day-to-day lifestyle. Dietetics and regimen is referenced as "a technique of existence" requiring close attention to oneself, observation, vigilance, and care. Care to know what is good and what is bad specifically for oneself; care to exercise good health, both physically and mentally; care to listen to both the body and the soul, as neglecting one dismisses the effects of the other. Caring for the body goes hand-in-hand with caring for the soul; they are interconnected. If one's body is unhealthy, their mind would also be. Mental strength takes just as much effort to build and maintain, and it is with mental strength that one can acquire the physical. However, there is nothing gained from this effort if it isn't done moderately, which is a central idea of caring for the self. This doesn't mean that one should completely prohibit their desires, nor should they overindulge. Rather, it is a controlled orderliness to pleasures and desires. Combating these pleasures, putting them off and resisting them is what makes them so enjoyable and fruitful once one inevitably does indulge. The key is to not overindulge, but to also not prohibit oneself from indulging. Coming out on the other side of this effort and battle is just as rewarding as the pleasure itself. Moderation represents righteousness, justness, and courageousness, and achieving it is defined as control and mastery. The journey to becoming moderate is a battle that one must undergo within themselves in order to gain control and master oneself.
+
+Furthermore, even with the extreme focus on the self in order to care for oneself, this care required the presence of others in order for one to access truth. As seen through Socrates' eye metaphor, it was described that by seeing oneself through another's eyes allows one to see themselves and therefore know themselves. One cannot see themselves unless it is through a reflective surface, another's eyes, showing how other people bring out sides of one that reflect who they truly are, interactions that wouldn't be had individually. In order to see the self, in order to care, and know the self, it is done through the other. A person couldn't reach their full potential by just relying on themselves, they had a duty to get inspiration from other places so that they do not limit themselves. Ancient societies saw caring for the self as a political, social, and economic privilege and a social responsibility; "to be able to [care for ourselves] we have entrusted our work to others". Without the work of the other, one becomes the stultus, a person who hasn't cared for themselves, someone who has let the outside world influence their mind and blindly accepts it as their own truth, mixing with their own passions, desires, and illusions. The stultus constantly changes, and allows their mind to be swayed easily, making their life pass by before them without memories. There is a disconnection with the stultus, their inner self, and soul, and they require the other to be a mediator and educate them on how to care for themselves. This other, this figure that one takes inspiration from and uses to their own benefit in order to know themselves and care for themselves, is apparent in various ways. Friendship was a very prominent part of this thought, with it being viewed as a therapy for the soul. Friendship was sought out for usefulness first, investing in a person's friendship for one's own benefit, in order to make themselves a better person. However, the entire concept of friendship is desirable because it brings happiness, which is knowing that this person will protect one from evils that are out of their control. Being able to rely on a person with certainty and confidence brings reassurance and happiness. Happiness is also brought by the fact that this care, this friendship, is reciprocated and a mutual feeling. All encompassingly, the other is a mediator between one's salvation and the content that it brings. They are essential for the practice of the self to arrive at the self. It was thought that "we always need a master", and that master allows an individual to become knowledgeable and undergo the transformation necessary to access the truth.
+
+In addition, the care of the self was seen as a duty and an obligation in ancient thinking. It was believed that unlike animals, humans are given the responsibility to figure out a purpose for themselves and the meaning of life; they have leeway in what to do with their lives, more complex than just surviving and reproducing like animals do. This raises the question on what exactly humans should care about, and a criteria about what should be cared about in life. Man's "lack of faculty" is a privilege and freedom that comes with a duty to care for themselves. It was seen that if one could care for themselves, they had the ability to care for their households, and eventually the city-state. However, it was necessary that they cared for themselves first, as seen with Alcibiades, who wanted to govern the city with no knowledge of governing himself. Caring for others and the city in general needed suitable individuals so the citizens only had to focus on and care for themselves. One cannot govern others well without being concerned about themselves. This is also relevant on a smaller scale, with caring for the household. The oikos, or household, was seen as the first place of governing; adequately caring for the household meant that one had the ability to care for the city. This was seen as a trade-off between the husband and the wife in the household setting. This principle of care also applies to the culture of reproduction and intercourse. Performing intercourse for reasons other than reproduction was seen as immoderate, as the primary goal of marriage and intercourse in Greek culture was to continue on one's legacy. In marriages, a couple could only have intercourse with the purpose of reproduction. What a man did with other women, like mistresses and concubines, was separate from this sole purpose, and women weren't allowed to participate in activities apart from their husband, limiting their desires so their children were legitimate citizens. Children were only considered legitimate if they came from a monogamous relationship between husband and wife.
+
+Nevertheless, the care of the self was viewed as having a close relationship with one's soul and psyche. Caring for the self did not just involve taking care of one's body, but one's soul as well. It was thought that caring for the soul began with an imperfect soul; it must have imperfections that need to be fixed in order for one's soul to undergo the transformation necessary to obtain the truth. This truth had to be achieved through overcoming challenges to fully reap these benefits and get the most out of this transformation. Once again, Socrates' metaphor of the eye and the mirror emphasizes the significance of caring for the soul. It symbolizes that one must look inwards, towards their soul, and into the "divine element", which provides thought and knowledge. "One must know the divine in order to see oneself"; the divine is what allows the soul to have wisdom, enabling it to be the source of this thought and knowledge. The soul provides this truth, and is the gateway; it is what connects one with the divine, a higher being that is different from a regular person. This higher being is what allows one to see themselves, know themselves, and consequently, care for themselves.
+
+Additionally, one's memory was vital to the view that the ancient world had on the soul. It was thought that "the soul knows itself" through memory; the grasp one has on their soul through knowledge will enable them to find the truth that the soul has known all this time. The knowledge of the truth and the concept of caring for self by the self is created through memory. Ancient thinkers saw memory as vital— when one doesn't actively practice memory, they are in a state of forgetting, and essentially "cannot constitute themselves as an identity". It was thought that one should predominantly focus on the present, as it is the only thing that is actually real. Thus, one must live in the moment in order to fully be something and exist, have the capability to know oneself, and therefore care for oneself. It was seen that one who only focuses on the future is nothing, because the certainty of the future means nothing. "The future preoccupies"; one who only focuses on the future and lives waiting for the future will let the present pass them by. This person is identified as the stultus: one who is not concerned with himself because he does not attend to or care for himself due to his concern for the future. "Being turned towards the future, he cannot grasp the present", and therefore becomes a shell of a person. Because he is too focused on the future, he cannot actively and mindfully know himself, which prohibits him from caring for himself, and therefore finding his truth. He has no purpose, he is nothing.
+
+However, not only did ancient societies see caring for the soul as essential, but there was also an emphasis on caring for the psyche, something in between the mind and soul, the subconscious mind. This was done through interpreting dreams, which influences both the soul and the psyche. It was believed that "the dream alters the soul, it fashions and shapes it…", and thus it became one's duty to interpret dreams, to do it in a way approved by institutions of power, and then further act upon that interpretation. This practice was so vital it was seen as a "handbook-for-daily-living" and a "technique of existence". Interpreting dreams was seen to be a continuous effort; it was something to be done daily and required a lot of time, energy, and focus. In dreams, "the gods gave advice, guidance, and sometimes explicit commands." Dreams were seen as signs from the subconscious mind, and as a result, they were conceived as a silent advisor who knows what a person doesn't consciously. This significance put on interpreting dreams also could have stemmed from institutions of power wanting control. There was no factual truth about the interpretation of dreams, making them an influential controlling tool for institutions of power, as there is no evidence of credibility; they could control truth and promote certain interpretations as correct for the common goal of the institution.
+
+Finally, even with all of this hard work, the care of the self is not just something conquered or controlled, but it is an experience of pleasure that one has with themselves. "The individual who has finally succeeded in gaining access to himself is, for himself, an object of pleasure"; once one cares for themselves, they have achieved everything. They know everything about themselves, and therefore have access to their truths. Afterwards, one enters a state that has no disturbance, and this pleasure is defined so that nothing that occurs is out of one's control. It isn't violent, or uncertain; but a pleasure of serenity and "the experience of oneself." As Foucault consistently cites and highlights in his works, even with the dismissal and revivals of care throughout history, it is imperative that the care of the self is vital for the conduct and procedures of life, knowing oneself and others, and for seeking truth.`,
   },
   {
-    title: "The Clockmaker's Daughter",
-    content: `My father fixed clocks the way a surgeon fixes hearts — with steady hands and a belief that everything broken was just a thing that had forgotten how to work.
+    title: "Care's Role as the Principle of Society and Humanity",
+    type: "essay",
+    dateWritten: "2024",
+    sortOrder: 2,
+    content: `The notion of care has been passed and evolved throughout humanity since ancient times. Whether it is through caring for oneself, or caring for others, the generalized idea of care is an instinctual aspect of human nature and the eternal foundation of mankind. As societies have evolved, and institutions of power have established themselves, with the skew human behavior comes the distinct modification of the concepts of care. Michel Foucault distinctly underscores this through his works and genealogy of care, in which he highlights the ways that caring for the self has been shaped and transformed as a result of institutions of power, and how they've influenced modern thinking of the care of the self and using knowledge to find the truth. He also emphasizes the shift in the importance of the care of the self from ancient thinking and societies to modernized institutions. Foucault focuses on the relationship and subordination between knowledge and truth and how it progressed and changed over time; how caring for oneself (epimeleia heautou) is the framework for knowing oneself (gnōthi seauton). There is especially an emphasis on care requiring the presence of others in order for one to access truth, as well as the shift in necessity of a transformation to access knowledge of oneself and their truth.
 
-His workshop smelled of oil and brass and the particular kind of dust that accumulates in rooms where time is taken apart and put back together. Clocks lined every wall, every shelf, every surface. Some ticked. Some didn't. All of them, he said, were still keeping time — just not the kind you could read on a dial.
+However, in all scenarios, care has always been in the equation involving knowledge and truth. Both before and after the Cartesian Moment of "I think, therefore I am", care is the bridge between acquiring knowledge and discovering truth. When one knows themselves, they are able to know the other; it is through this knowledge that one is able to have the faculties to care for themselves and for the other. This knowledge, along with this care, eventually allows one to seek and discover the truth. This relationship between knowledge, truth, and the practice of care is so vital and essential that it was "identified and united with the art of living itself". This analysis on the role of care throughout human history is the scaffolding for the ways in which care has been represented, resurfaced, and critiqued in a societal setting due to the roles of institutions of power and society.
 
-I grew up inside that sound. The ticking was my lullaby, my background music, the rhythm beneath every homework assignment and every whispered phone call with friends. When I left for college, the silence of my dorm room kept me awake for weeks. I had not realized until then that I had been raised inside a heartbeat.
+These fundamental implications and the impact of care are explicitly expressed in the works of Franz Kafka's "The Cares of the Family Man" and Martin Heidegger's "Being and Time", in which they both underline care as the defining aspect of humanity. In Kafka's "Die Sorge Des Hausvaters" or "The Cares of a Family Man", the peculiar liveliness of the being Odradek makes the Housefather question both the existence of Odradek, and his own. Odradek's origin is unknown, but nonetheless it is still a living being that roams. The obscurity of Odradek's very existence gives the Housefather a great deal of anxiety, and makes him question his own existence and what it means to be "alive". In particular, the Housefather is most concerned by the fact that "[Odradek] is likely to survive [him]", as mortality is the one thing that humans have no control over, and is their main weakness. The acknowledgement and behaviors that the Housefather exhibits towards Odradek represents the instinctual care that humans possess. Similarly, Martin Heidegger's "Being and Time", also addresses the fundamental form of care that composes what it means to be human. In defining Dasein as the human mode of Being, Heidegger describes the shift in the Dasein with the emergence of an ontological society, which limits one's ability to care freely and fulfil their primordial instinct. This suppression has changed humans, and has brought forth a level of anxiousness, as one finds themselves hindered and unable to fulfil their primordial care. As a result, Heidegger urges that one must return to an inorganic state: a pre-ontological society where humans existed before language and society; where care was fostered and composed the Being of the Dasein and their relationships with the Other. Throughout both pieces, Kafka and Heidegger enunciate the cause for concern and the aspect of primordial care within society and human nature as a whole.
 
-He taught me things without meaning to. That patience is not passive — it is the most active form of love. That the smallest gear in a clock is often the most important. That when something stops working, the answer is almost never to throw it away.
+To begin, Kafka and Heidegger both describe the anxiety and cause for concern humans undergo as a result of the instinctual call to care. Kafka uses the Housefather as a metaphor for all of humanity. Housefather's sorge, or concern, is translated to mean care. His care is a concern in the way that it causes anxiety. Housefather is concerned and disturbed by Odradek's being as an undefined and unclassified living object. It is something unimaginable and uncanny, which challenges the Housefather's truths and his life because of its uncanny nature. Human nature stems from a tendency to always find meaning in everything, and to always seek to classify everything, even when it may not conform to the standards of society. This response comes from the fact that humans are oftentimes put into molds in which they cannot fit in due to societal standards. The event of encountering the uncanny causes the Housefather anxiety because of Odradek's impossible way of being and living, as well as its possibility of being immortal — humanity's one lack. Housefather becomes immersed in these previously inconceivable modes of being from which he was previously ignorant of. His curiosity rises from his desire to explore other possibilities of being. Similarly, the recent surge of wonder towards discovering new modes of life, whether through physical means like the Voyager 1 Golden Disk, or through rapidly advancing AI models, shows humanity's innate curiosity and anxiety. The fact that these things are out of one's control, and are unknown and incomprehensible make way for feelings of fear and apprehension amidst the natural inquisitiveness; humans are scared of what they don't know or fully understand.
 
-"People are like clocks," he told me once, bent over a pocket watch from 1903. "They stop for all kinds of reasons. Sometimes a spring breaks. Sometimes they just need winding. The trick is figuring out which."
+Odradek is nonbiodegradable, it does not belong to the natural composition of any language. It is indestructible. The only reason for such a name's existence is the presence of a creature possessing it. As a result, Odradek is free. It has no permanent house, it roams around as it pleases, and isn't tied to or classified as anything. It is a being that chooses its own name, and is thus liberated, unlike the Housefather. In this way, Odradek represents humanity without conforming to society and before the installation of institutions of power; a pre-ontological mode of Being, as defined by Heidegger. Moreover, it also has the possibility to outlive him, which is the most powerful thing of all. Housefather's apprehension comes from Odradek's immortality and underscores Housefather's vulnerability to mortality. This creature remains unaffected by death, reminding him of the limitations of human life and how death will once overcome his body. Odradek not only outlives him, but also in its meaninglessness and endlessness, possesses a form of being that is free, and not tied to anything. It excludes the necessity of a home, which makes Housefather question his rootedness and necessity of a home. The Housefather is defined by his role as the head of the house; it is in his name, it is a part of his identity. He is tied down to and associated with his role brought onto him by society. Additionally, Housefather's name, homo, is a name given by his creator, which signifies that he belongs to and is owned by something (whether it be being by religion or society), unlike Odradek, who only belongs to itself. Furthermore, most significantly is the primordial care that overtakes Housefather with his interaction with Odradek. The Housefather has a role to care; whether it is because he is the father of the house, and thus has a moral obligation to care, or because he is human, his impulsive response is to care for Odradek. Odradek's presence allows the Housefather to deconstruct and question his identity and what he believes as his own truth and the possibilities of his own life. This strong, dominating figure who's supposed to be immune and nonchalant to everything is suddenly cracked and intimidated by a small creature because it is unknown and so different compared to him. The Housefather's response to Odradek shows that the meaning and the purpose of humanity's lives is a concern. One's Being, will to know and understand, and care for understanding is definitive of their essence as human.
 
-He wound everyone he met. Not with tools, but with attention. He listened the way he worked — carefully, completely, as though the person speaking were a mechanism he was trying to understand. People left his shop feeling repaired, though they had come in only to drop off a clock.
+Similarly, Martin Heidegger also underscores this relationship with anxiety, society, humanity, and care in his work, "Being in Time", in which he addresses the question about the meaning of Being. Dasein, which is the human's mode of Being, is an entity for which its Being is an issue, referring to species who are curious about their being. "Dasein's Being reveals itself as care," meaning that care is definitive of humanity. Care is the eternal source of revealing normativity and humanity. The Dasein is tainted with feelings of anxiety and fear, which allow one to turn into society and "look into the they". This concern stems from the Dasein's "being-in-the-world", which is the Dasein's interactions with themselves, their world, and society. The Dasein, in turn, becomes consumed with societal norms and what they know to be true, which is inauthentic and disables them from fully being themselves and fulfilling their true nature and Being. Society has placed inherent limitations for a person and has instilled fears and anxieties due to the pressure and goals of institutions of power, causing people to stray away from their authentic selves and more towards who society wants them to be. Instead of fully caring for oneself, the notion of the "they-self" becomes prominent; the self that is shown to society and has been molded by societal pressures and norms. In becoming this, people have lost themselves to the outside, to superficial norms and have conformed to society's unnatural and unattainable expectations. Thus, when losing oneself in this way, one is unable to care for themselves and for others, and has thus repressed their primordial — or intrinsic — care.
 
-When he died, the clocks in his workshop stopped one by one, as though they knew. I wound them again, but they sounded different without him there. The ticking was the same, but the silence between the ticks had changed. It was heavier now. It held more.
+Furthermore, Kafka and Heidegger both exemplify the aspects of primordial care and the instinctive nature of care in human behavior. Kafka classifies the Housefather's name, homo, in order to emphasize human care and the act of caring. Care is a human instinct; empathy and care are physical instinctual reactions that humans have through their insula and the mirror neuron system, and thus, is a literal definition of what it means to be human. The Housefather is a metaphor for all of humanity, and the relationship between the Housefather and Odradek sparks a drive, urging humanity to respond to the cognitive call of human care. The Housefather's care for Odradek spawns in the form of concern and apprehensiveness towards Odradek's abnormal nature.
 
-I kept the workshop. I don't fix clocks — I never learned the mechanics — but I sit in there sometimes, among the quiet faces and still hands, and I listen to the ones that are still running. They sound like him. They sound like the particular kind of stubbornness that refuses to believe anything is ever truly finished.
+Similarly, Heidegger's description of the Dasein, or humans' mode of Being, further highlights that care is the force that can allow one to return to an inorganic state and enable freedom. The anxiety that one feels when suppressing and holding back their primordial care can be fixed through this care. Care has not been liberated, it is through catastrophic events that care can become free and prominent; it requires a transformation. This claim parallels Foucault's study of Ancient Greek societies, in which it was seen that the subject must undergo some transformation that changes their being in order to access the truth. One must first know their purpose, and then go through certain experiences and transform to fulfill that purpose. This transformation is where care is implied. This transformation, or event, requires one to go back to a pre-ontological basis to connect Dasein and care. Care is an essence and origin, it defines humanity. This pre-ontological way-of-life came before societies were run by institutions of power; before humans were put into a mold that they cannot fit in. It is rooted in humans' prehistoric and prelinguistic lived experience and their relationships with the environment. It was a time when there was no reason for humans to construct their way of living in a certain way to fit the mold of a political system or institution; a pure humanistic relationship without any political purpose. Thus, by going back to these roots, the Dasein is able to understand a notion of the world, others, and themselves, further enabling the understanding of Being, being, and care.
 
-Sometimes I wind the ones that have stopped, just to hear them start again. It never lasts. They run for a day, maybe two, and then fall silent. But for those few hours, the room sounds the way it used to, and I am small again, sitting on a stool in the corner, watching my father bring things back to life.`,
-    type: "story",
-    epigraph: "for my father, who fixed more than clocks",
-    dateWritten: "winter, 2025",
+Furthermore, there is a direct correspondence between Hyginus' Allegory of Cura, cited by Heidegger, and the role of the Housefather as told by Kafka, in the sense that they both emphasize that care is the core of human existence. The Allegory of Care, in which Cura, Earth, and Jupiter dispute over what name to give humans (which eventually became "homo" with Saturn's intervention), essentially describes that life on earth is limited, it is finite; things are given to humans and we are not in charge of them — name, Being, and care. Care is what shapes humanity, it molds humans like clay, both metaphorically and allegorically. The concern for oneself and others dictates and defines one's very existence; it is human nature. One cannot control their urge to care, it is built-into one's identity. Connectively, Kafka paints the role of the housefather as a metaphor for humanity, showing that his care and concern for Odradek is indicative of his instinctual and primordial care. The Housefather's instinctual anxiety comes from his instinctual care. His role in the house means he cares, his concern for Odradek's Being means he cares; care is definitive of who he is, he cannot not care. This stresses the necessity and vitality that care plays in humans, showing that humans are defined by care; it makes up their very existence.
+
+In conclusion, through the works of Kafka and Heidegger, it is evident that the faculty of caring is definitive of humanity, and that the role of the Other is vital in establishing this care. Humans are innately curious and yearn to put a definition to and find meaning in everything, even their own existence, albeit unidentifiable and incomprehensible. These works and their connection to care allow one to question and find meaning in their truths and motivate one to uncover them through care; to disrupt the normative system in order to fulfil their human instincts, despite the anxiety-inducing suppression brought upon them by institutions of power and society.`,
+  },
+  {
+    title: "The Tripartitive Soul and Human Nature",
+    type: "essay",
+    dateWritten: "2024",
     sortOrder: 3,
+    content: `As humans evolve and progress, human nature remains consistent and instinctual, a concept that has continuously been regulated, discovered, and refined upon for centuries. In The Republic by Plato, Plato's social contract begins with the individual. Socrates establishes the human soul as tripartitive, or being composed of three lenses: reason, spirit, and appetite. Ideally, reason is the ruler of the human soul, being supported by the spirit, and both work together to keep appetites, or desires, in check, in order for a human to be just. However, if this balance isn't achieved, one can become tyrannical, unhappy, and leave their inner being unfulfilled. The "tug-of-war" battle between one's instinctual desires and their reason is inherently complex; with a simple analysis and harmony in Book IV but a more nuanced explanation of human nature in Book IX. Plato's analysis serves as a warning about the imbalance and fragility between reasoning and appetite, specifically viewing appetite as something that must be conquered and suppressed, rather than coexistence in harmony.
+
+To begin, Plato begins this discourse in Book IV, proving the multifaceted nature of the human soul. As Socrates claims, "nothing can do two opposite things…. So if this is what we find happening in these examples… there was not just one element involved, but more than one" (436b). This shows that the aspects of the human soul — reason, spirit, and appetites — are completely different and opposite, which gives proof that the human soul isn't just made up of one element, but a multitude of different aspects, serving different functions. This concept is built off of and further shown with the metaphor of thirst, where Socrates argues that there is something in one's soul telling them to drink, and also something stopping them from drinking as a result of "rational calculation" (439c-439d). This drink can be identified as desires and pleasures, and the force that is prohibiting it is reason; like equal but opposite forces. This push and pull between the three forces gives what is referred to as a "civil war" within the soul, which shows instability from the very beginning. From the very beginning of the work, Plato acknowledges the fact that human nature is anything but "unified" and is instead the site of internal conflict.
+
+However, further along in Book IV, the coexistence of the three parts is later referred to as a "friendship" and a harmonious relationship. This shows that the three have an ability to coexist, but can also lead into a complex and unclear reasoning. They initially were described in a hierarchical manner, which in theory, is impossible to have equivalence, since reason should essentially prevail all, with spirit working in tandem against appetite. In fact, this harmony is fragile, as shown with The Story of Leontius. Leontius desired to look at dead bodies, but his disgust and reasoning held him back. He became angry with himself for his desires, which exemplifies his spirit, and eventually, this desire takes over, and he forces his eyes open and curses them for their desires. This shows that instead of the three living harmoniously, there is a clear "good" and "bad", indicating there is an inferior and superior part of the soul. When the three inevitably clash, the "evil", or desire, eventually prevails, which enables the soul to descend into tyranny. This shows the instability of this harmony and how it is much more complex. It is nearly impossible for these three to find this harmony, especially because of human nature's urge to feel desires, which will almost certainly triumph over reason, if not immediately, eventually. This becomes a lens and setup for the complexities that Plato highlights in Book IX.
+
+Furthermore, in Book IX, Plato further villanizes the appetite and desires of the soul. Instead of appearing as merely "thirst" or "sight", it is quite literally a multi-headed monster. Socrates compares appetite to the Chimera, Scylla, and Cerberus, all which are mythologically savage beasts, showing that desires are erratic and unpredictable. It is a beast, with an assortment of gentle and tame animal heads which it can vary and produce out of itself (588c). This chaotic creature mirrors the chaos of the human soul, and thus the continuous conflict that arises between the tripartitive parts of the soul. This implies that there is something to be tamed, which is where reason and spirit come in. But, the unpredictable nature of such a creature underscores the fact that desire can take on many forms and is an instinctual part of the human soul, and will always be in battle with the other two. Appetite isn't a controlled "evil" but more so a wild force that is constantly at war with reason and spirit, instinctively trying to evolve and take over.
+
+Moreover, Socrates' analysis of the farmer and the friend shows inconsistencies in the relationship between the three parts of the soul. Socrates advises that one who is just should tame the multi-headed beast like a farmer; caring and domesticating the gentle heads, while prohibiting the fierce heads to grow (589b). This starkly contrasts his view in Book IV, where the three parts of the soul exemplify a friendship, which implies that they are equal and peacefully coexist. In Socrates' imagery in Book IX, desires are painted in a much more malicious picture. Instead of the three working together, desires must be enslaved and controlled, much like livestock is to farmers. They are not friends, but their relationship is formed for a purpose, and to the advantage of the farmer (reason and the individual themselves). Plato shifts the view of the relationship of the tripative soul from coexistence to restriction.
+
+Additionally, Socrates further creates this unequal relationship and divide between the soul through his analogy of the master and slave. Socrates argues that in some people, the "best element" (reasoning) is weak, and thus, needs someone to govern them and supplement this reasoning; "he must be the slave of that best person", one who has that "divine element" within them (590c-590d). This expresses that the lower parts of the soul should be ruled by the best parts of the soul. In other words, desire should be ruled by reason. However, this can be seen as problematic, which Plato essentially calls for the muting of desire in order to achieve justice. Desire is a part of the soul, and is an instinctual aspect of human nature, something that has been within human beings since their conception, albeit a fatal flaw. Completely ignoring it and essentially eradicating it doesn't make for a just individual like Plato claims, but gives a total loss of an essential factor of humanity. Just as true harmony, equality, and coexistence cannot exist between a master and a slave, with this hierarchy, the same is true for desire and reason.
+
+In conclusion, while Book IV views the parts of the soul to be cordial and work together, the monstrous and dark imagery of Book IX unveils the heart of Plato's claim: the desires of man are a beast that cannot be reasoned with, only domesticated or controlled. Plato's idea of a just soul isn't as simple as a harmonious agreement. This connection shows that the coexistence and harmony of the soul is not as peaceful as initially thought, and only through the continuous, endless battles of a perpetual internal civil war can victory really be sought. This is essentially the same concept as a perfect, just person; something that is conceptual and unachievable, but gives one something to work towards, a goal. Ancient Greek philosophers saw the journey to self-righteousness, virtue, and justice as a lifelong battle within oneself. This victory, the unattainable harmony that Plato suggests, may as well be unattainable. However, is it the journey, and the constant, daily battle between the three that makes a person just. To be just, according to Plato, is to constantly be at war with oneself. Between one's desires, and their reasoning is a discouraging outlook to seek internal justice through conquering internal battles rather than achieving internal peace. Rather than working as equal but opposite forces, the tripartite soul is organized in a hierarchical manner, with logic and reasoning prevailing above all. If one allows their instinctual desires to rule instead of this reasoning, one can descend into injustice and tyranny. The harmony and justice that Plato seeks so intently is not a return to one's natural state of being, but it is an artificial and fruitless order that one will be battling with their entire lives. It is so unattainable because it goes against human instinct and due to how unrealistic it is. With all of this in mind, it is important to reanalyze these claims and inquire: is it really human nature to suppress and control one's instincts, and what makes them human? Is this really just?`,
+  },
+  {
+    title: "The Cyclical Nature of Exhaustion in the Modern Societal Rush",
+    type: "essay",
+    dateWritten: "2025",
+    sortOrder: 4,
+    content: `Society has become addicted to the productivity high, and we've come to a point where that is now the instilled norm. And in a way, it's great; we've advanced further than ever before, new breakthroughs in medicine, technology, and other fields are being discovered every day.
+
+However, beyond the rose colored glasses, these advantages and breakthroughs begin to distort to their natural form, and the ultimate consequence we've been forced to ignore: exhaustion.
+
+When you finish your shift, your class, your meeting, your interview, the work is never-ending. Trying to relax and unwind, the anxieties only build up. Taking care of children, paying bills, even paying for groceries have only become harder. All while you choose to either rot your brain doomscrolling or gluing your eyes to the news, watching atrocity after atrocity on your screen in an attempt to create derealization, to the point where none of it feels real or concerning due to the sheer volume of war, corruption, and injustice. It gets to a point where you become overstimulated and feel that your peace is never uninterrupted. Vacations and real, genuine moments of peace have become the most expensive thing in society. Expensive to a point that they are a commodity, the rarest sight. You are always working, always bearing that exhaustion, both mentally and physically, even after you clock out.
+
+Additionally, the job market is "cooked" and the economy is a scary thought. People feel like they have no say in governments anymore and have to suffer the consequences. Representatives and politicians are so disconnected from the people, becoming the prerequisite for every event that history warned us about. Censorship is at an all time high and honesty, integrity, and compassion have completely been eradicated. International affairs and conflicts have transported us back centuries, all for limitless resources to run discriminatory and dystopian empires. All the while, the issues on the home front are only becoming worse. Wage gaps are getting bigger, salaries are getting smaller, inflations getting higher, and class disparities and separation are only becoming more apparent, no matter the stage of life. In our free time, we dedicate it mostly to scrolling and trying to relax at home, but is it really relaxation when your fight or flight mode is activated all the time?
+
+And this exhaustion isn't only tied to work. The pressures painted by society have created unrealistic standards all around. Unrealistic beauty standards, relationship standards, and of course, work-life balance. Girls are always working to look objectively prettier, to the point where our version of pretty has become distorted beyond belief. Guys feel the constant pressure to live within the walls of toxic masculinity. No one fits this standard anymore. Not to mention it is expensive, in time, energy, and money, which all ties back to this limitless cycle. Everything feels like a job, everything feels like a burden.
+
+In a way, this cycle has made the young stop dreaming. Kids see their parents working 12-hour shifts, only to be living paycheck to paycheck. They embody the exhaustion because its all that they see. Throughout school, they are trained to have that layer of perfectionism that will carry into the ridiculously unattainable college admissions cycle, and from there it will only expand tenfold. This burnout is fostering from a young age until we get to the point where we're born with it. Less people are deviating from art and the humanities, what makes us human, in order to pursue a more "successful" career. Instead, these passions and careers are being replaced by AI, collectively removing the humanity from these fields.
+
+As a university student, my first glimpse into adulthood has made these observations hit me like a truck. Not only did I have to reject the most convenient and favorable offer due to lack of financial aid, but the offer I accepted and currently attend (albeit objectively more prestigious) still gave costs that leave me with the burden of student loans. Additionally, I am at a crossroads when selecting my intended field of study because it is a tug-of-war between where my passions lie and what will pay my bills. At this rate though, I'm not even sure that this career path will pay my bills. And I know I'm not the only example. I am already exhausted, and "real life" and my experience in "the real world" has only begun.
+
+Building off of AI, our exhaustion and burnout has only allowed for it to prosper, dropping the load onto something else. However, this isn't a fix. In fact, it is only adding fuel to the fire. Layoffs are occurring more than ever before, climate change and environmental effects are catastrophic and teetering to an irreversible point. Its not helping our exhaustion, its worsening it. Our anxieties are only getting worse; struggling to tell what is real, struggling to keep jobs, struggling to make ends meet. AI is only making the pressures of perfect productivity stronger. If you can't do it, an AI engine can do it stronger, faster, better. As a society we are collectively struggling.
+
+The most depressing thing about this however, is the fact that we have all become accustomed to it, and just cope. We lived it yesterday, we lived it today, we will live it tomorrow. We will continue to live this exhausting version of life, burnt out not only from work, but from life itself. We live every day in a rush to get to the next. As a result, we lose sight of the past and forget how to live in the present. Our future is tainted, everything else blurs together. The line between real and AI, between passion and productivity, between peace and war. Mostly because at this point, what can we really do?`,
   },
 ];
 
 export async function seedPoems() {
-  const existingPoems = await db.select().from(poems);
+  const existingPoems = await storage.getPoems();
   if (existingPoems.length === 0) {
     for (const poem of samplePoems) {
-      await db.insert(poems).values(poem);
+      await storage.createPoem(poem);
     }
     console.log(`Seeded ${samplePoems.length} poems`);
   }
 
-  const existingWritings = await db.select().from(writings);
+  const existingWritings = await storage.getWritings();
   if (existingWritings.length === 0) {
     for (const writing of sampleWritings) {
-      await db.insert(writings).values(writing);
+      await storage.createWriting(writing);
     }
     console.log(`Seeded ${sampleWritings.length} writings`);
   }

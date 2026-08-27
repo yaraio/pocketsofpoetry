@@ -3,11 +3,14 @@ import { useParams, Link } from "wouter";
 import { type Poem } from "@shared/schema";
 import { PaperPage, Flourish, FloralCorner } from "@/components/paper-page";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Feather } from "lucide-react";
+import { AmbientMusicToggle } from "@/components/ambient-music";
+import { useFavorites } from "@/hooks/useFavorites";
+import { Feather, Heart } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function PoemPage() {
   const { id } = useParams<{ id: string }>();
+  const { toggle, isFavorite } = useFavorites();
 
   const { data: poem, isLoading } = useQuery<Poem>({
     queryKey: ["/api/poems", id],
@@ -23,6 +26,8 @@ export default function PoemPage() {
     ? poems?.[currentIndex + 1]
     : null;
 
+  const fav = poem ? isFavorite(poem.id) : false;
+
   return (
     <div className="min-h-screen bg-background">
       <div className="fixed top-4 left-4 z-50">
@@ -32,12 +37,12 @@ export default function PoemPage() {
           </span>
         </Link>
       </div>
-      <div className="fixed top-4 right-4 z-50">
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <AmbientMusicToggle />
         <ThemeToggle />
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-12 md:py-20">
-
         {isLoading ? (
           <PaperPage className="p-10 md:p-16">
             <div className="space-y-4 animate-pulse">
@@ -62,20 +67,26 @@ export default function PoemPage() {
               <FloralCorner position="bottom-left" />
               <FloralCorner position="bottom-right" />
 
+              {/* Favourite button */}
+              <button
+                onClick={() => toggle(poem.id)}
+                title={fav ? "Remove from favourites" : "Add to favourites"}
+                className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-sm hover-elevate transition-colors"
+              >
+                <Heart
+                  className={`w-4 h-4 transition-colors ${fav ? "text-rose-400 fill-rose-400" : "text-muted-foreground/20 hover:text-rose-300"}`}
+                />
+              </button>
+
               <div className="text-center mb-10">
-                <h1
-                  className="font-handwriting text-3xl md:text-4xl tracking-wide text-foreground mb-3"
-                  data-testid="text-poem-title"
-                >
+                <h1 className="font-handwriting text-3xl md:text-4xl tracking-wide text-foreground mb-3" data-testid="text-poem-title">
                   {poem.title}
                 </h1>
-
                 {poem.dateWritten && (
                   <p className="text-xs text-muted-foreground/40 font-serif italic tracking-wide" data-testid="text-poem-date">
                     {poem.dateWritten}
                   </p>
                 )}
-
                 {poem.collection && (
                   <p className="text-[10px] text-muted-foreground/30 font-serif tracking-[0.3em] uppercase mt-1" data-testid="text-poem-collection">
                     from {poem.collection}
@@ -108,33 +119,24 @@ export default function PoemPage() {
               {prevPoem ? (
                 <Link href={`/poem/${prevPoem.id}`} data-testid="link-prev-poem">
                   <span className="flex flex-col items-start gap-0.5 cursor-pointer hover-elevate rounded-sm px-3 py-2">
-                    <span className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide" data-testid="text-prev-label">previous</span>
-                    <span className="font-handwriting text-sm text-muted-foreground/60" data-testid="text-prev-title">
-                      {prevPoem.title}
-                    </span>
+                    <span className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide">previous</span>
+                    <span className="font-handwriting text-sm text-muted-foreground/60">{prevPoem.title}</span>
                   </span>
                 </Link>
-              ) : (
-                <div />
-              )}
-
+              ) : <div />}
               {nextPoem ? (
                 <Link href={`/poem/${nextPoem.id}`} data-testid="link-next-poem">
                   <span className="flex flex-col items-end gap-0.5 cursor-pointer hover-elevate rounded-sm px-3 py-2">
-                    <span className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide" data-testid="text-next-label">next</span>
-                    <span className="font-handwriting text-sm text-muted-foreground/60" data-testid="text-next-title">
-                      {nextPoem.title}
-                    </span>
+                    <span className="text-[10px] text-muted-foreground/40 font-serif italic tracking-wide">next</span>
+                    <span className="font-handwriting text-sm text-muted-foreground/60">{nextPoem.title}</span>
                   </span>
                 </Link>
-              ) : (
-                <div />
-              )}
+              ) : <div />}
             </nav>
           </motion.div>
         ) : (
           <PaperPage className="p-10 md:p-16">
-            <p className="text-center font-serif italic text-muted-foreground/60" data-testid="text-poem-not-found">
+            <p className="text-center font-serif italic text-muted-foreground/60">
               This poem seems to have wandered off...
             </p>
           </PaperPage>
@@ -158,16 +160,12 @@ export default function PoemPage() {
 
 function renderPoemContent(content: string) {
   const stanzas = content.split(/\n\s*\n/);
-
   return (
     <div className="space-y-8">
       {stanzas.map((stanza, si) => (
         <div key={si} className="space-y-0">
           {stanza.split("\n").map((line, li) => (
-            <p
-              key={li}
-              className="font-handwriting text-base md:text-lg leading-[1.85em] text-foreground/80 min-h-[1.85em]"
-            >
+            <p key={li} className="font-handwriting text-base md:text-lg leading-[1.85em] text-foreground/80 min-h-[1.85em]">
               {line.trim() || "\u00A0"}
             </p>
           ))}
